@@ -15,15 +15,26 @@ const currentVersion = JSON.parse(fs.readFileSync(path.join(appDir, 'package.jso
 const backedUpVersion = fs.existsSync(versionFile) ? fs.readFileSync(versionFile, 'utf8').trim() : '';
 const refreshBackup = backedUpVersion !== currentVersion;
 
+function isPatched(file) {
+  const s = fs.readFileSync(file, 'utf8');
+  if (file.endsWith('.html')) return s.includes('zh-localize.js');
+  return s.includes("label: '视图'") || s.includes("label: '打开 Freecode'");
+}
+
 function backup(file) {
   const rel = path.relative(appDir, file);
   const dst = path.join(backupDir, rel);
-  if (fs.existsSync(dst) && !refreshBackup) return 'kept existing';
-  // 只有当前文件尚未被本补丁修改过时，才用它刷新备份（以 zh-localize.js 是否已存在为判断）
-  if (fs.existsSync(path.join(distDir, 'zh-localize.js')) && fs.existsSync(dst)) return 'kept existing (already patched)';
+  if (!fs.existsSync(dst)) {
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(file, dst);
+    return 'created';
+  }
+  if (!refreshBackup) return 'kept existing';
+  // 版本变化时用新版本的原始文件刷新备份；但当前文件已被打过补丁时不能拿来覆盖备份
+  if (isPatched(file)) return 'kept existing (already patched)';
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.copyFileSync(file, dst);
-  return 'created';
+  return 'refreshed';
 }
 
 fs.mkdirSync(backupDir, { recursive: true });

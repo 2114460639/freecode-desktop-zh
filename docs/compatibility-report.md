@@ -1,7 +1,7 @@
 # 兼容性与完整性检查报告
 
-- 检查对象：Freecode 桌面版 `0.1.0-rc.2035`（Windows，Electron 44.x，资源未打包为 asar，可直接修改 `resources/app`）
-- 检查日期：2026-12-25
+- 检查对象：Freecode 桌面版 `0.1.0-rc.2037`（Windows，Electron 44.x，资源未打包为 asar，可直接修改 `resources/app`）
+- 检查日期：2026-12-26
 - 结论：**界面汉化层与中文听写补丁互不冲突，可以同时安装；两项均已安装并通过语法与状态自检。**
 
 ## 1. 汉化层与听写补丁的边界
@@ -9,7 +9,7 @@
 | 补丁 | 修改/新增的文件 | 具体位置 |
 | --- | --- | --- |
 | 界面汉化 | `dist/index.html`、`local.html`、`cloud.html`、`profile-menu.html`、`rail-overlay.html` | 在 `</head>` 前插入一行 `<script src="./zh-localize.js" defer></script>` |
-| 界面汉化 | `dist/zh-localize.js`（新增） | 运行时 DOM 翻译层，含 1565 条词典 |
+| 界面汉化 | `dist/zh-localize.js`（新增） | 运行时 DOM 翻译层，含 1715 条词典 |
 | 界面汉化 | `desktop/main.cjs` | 菜单 `label`、托盘菜单、若干 `dialog` 的 `message/detail/buttons` 文案 |
 | 中文听写 | `desktop/dictation.cjs` | 模型常量块、worker 启动参数、录音上限（32 s → 30 s） |
 | 中文听写 | `desktop/dictation-worker.mjs` | 读取模型路径与语言参数，传入 `{ language, task: 'transcribe' }` |
@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | HTML 注入次数 | 统计 5 个页面中 `zh-localize.js` 出现次数 | 各 1 次 |
 | 注入与构建一致 | 比较 `dist/zh-localize.js` 与仓库构建产物 | 完全一致 |
-| 词典重复键 / 空译文 | 逐行扫描 JSON 原始键 + 值校验 | 0 / 0（1565 条） |
+| 词典重复键 / 空译文 | 逐行扫描 JSON 原始键 + 值校验 | 0 / 0（1715 条） |
 | 主进程中文化 | 检查中文菜单与对话框标记 | 4/4 命中 |
 | 听写关键标记 | 模型文件名/revision、`dictationLanguage`、worker 参数、30 s 上限、worker `language` 选项、Apple Speech `locale` | 6/6 命中 |
 | 模型缓存 | 检查 `%APPDATA%\freecode-desktop\dictation\` | 仅 `ff8f085a…-SenseVoiceSmall-Q4_K_M.gguf`，145,738,304 字节，与预期一致 |
@@ -39,11 +39,11 @@
 
 | 指标 | 数值 |
 | --- | --- |
-| 候选英文字符串 | 1707 条 |
-| 已收录进词典 | 1297 条 |
-| 未收录 | 411 条 |
-| 其中：示例提示词文件（`PluginSettings-*.js`） | 约 238 条 |
-| 其中：非提示词候选 | 约 173 条 |
+| 候选英文字符串 | 1730 条 |
+| 已收录进词典 | 1328 条 |
+| 未收录 | 402 条 |
+| 其中：示例提示词文件（`PluginSettings-*.js`） | 约 228 条 |
+| 其中：非提示词候选 | 约 174 条 |
 
 非提示词候选中，绝大多数为以下类别，**刻意不翻译**：HTTP 头/协议字段（`Content-Type`、`Retry-After`、`Content-Security-Policy` 等）、图标名（`Sun`、`Moon`、`Bolt`、`Sparkles` 等）、产品/品牌名（Codex、Claude、Gemini、Muse Code、Google Chrome 等）、第三方插件与广告创意描述、React/运行时内部报错。少量长尾错误文案（出现 1 次）可在后续版本补充。
 

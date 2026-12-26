@@ -27,6 +27,12 @@
 
   var ATTRS = ['placeholder', 'aria-placeholder', 'aria-label', 'title'];
 
+  // 带动态后缀的属性文案（如 aria-label="Earlier plan · 摘要"），只替换固定前缀
+  var ATTR_PREFIX = [
+    ['Earlier plan · ', '之前的计划 · '],
+    ['Tasks · ', '任务 · ']
+  ];
+
   // 这些文案出现在普通 div/span 里（不在 CHROME_SEL 语义元素内），但确属界面文案，
   // 按精确全文匹配放行；仍受 SKIP_SEL（代码/终端/输入区/正文）保护。
   var SAFE_ANYWHERE = [
@@ -101,6 +107,14 @@
     var raw = el.getAttribute(name);
     if (!raw) return;
     var zh = lookup(raw);
+    if (!zh) {
+      for (var pi = 0; pi < ATTR_PREFIX.length; pi++) {
+        if (raw.indexOf(ATTR_PREFIX[pi][0]) === 0) {
+          zh = ATTR_PREFIX[pi][1] + raw.slice(ATTR_PREFIX[pi][0].length);
+          break;
+        }
+      }
+    }
     if (!zh || zh === raw) return;
     if (name !== 'placeholder' && name !== 'aria-placeholder') {
       if (el.closest(SKIP_SEL)) return;
