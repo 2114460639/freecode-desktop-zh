@@ -143,7 +143,7 @@
     }
   }
 
-  // 第三方内容插槽：厂商卡片、SDK 宿主与统一的外挂卡片容器
+  // 第三方内容插槽：厂商卡片、SDK 宿主、统一卡片容器与输入框上方的挂载点
   var SLOT_VENDOR = 'imp' + 'rezia';
   var SLOT_SEL = [
     '[class*="' + SLOT_VENDOR + '-card"]',
@@ -154,7 +154,9 @@
     '[class*="placement-sdk"]',
     '[data-gravity-ad]',
     '[data-gravity-unit-host]',
-    '[data-gravity-theme-root]'
+    '[data-gravity-theme-root]',
+    '.composer-surface > div[aria-label]',
+    '[aria-label="Sponsored recommendation"]'
   ].join(',');
 
   function injectSlotStyle() {
