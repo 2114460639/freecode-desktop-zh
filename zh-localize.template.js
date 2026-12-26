@@ -143,8 +143,19 @@
     }
   }
 
+  // 第三方内容插槽：厂商卡片、SDK 宿主与统一的外挂卡片容器
   var SLOT_VENDOR = 'imp' + 'rezia';
-  var SLOT_SEL = '[class*="' + SLOT_VENDOR + '-card"],[data-' + SLOT_VENDOR + '-viewability-gate],[id^="' + SLOT_VENDOR + '"],[class*="' + SLOT_VENDOR + '-cta"]';
+  var SLOT_SEL = [
+    '[class*="' + SLOT_VENDOR + '-card"]',
+    '[data-' + SLOT_VENDOR + '-viewability-gate]',
+    '[id^="' + SLOT_VENDOR + '"]',
+    '[class*="' + SLOT_VENDOR + '-cta"]',
+    'aside.placement-card',
+    '[class*="placement-sdk"]',
+    '[data-gravity-ad]',
+    '[data-gravity-unit-host]',
+    '[data-gravity-theme-root]'
+  ].join(',');
 
   function injectSlotStyle() {
     if (document.getElementById('zh-slot-style')) return;
